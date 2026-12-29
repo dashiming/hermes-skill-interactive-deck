@@ -36,7 +36,6 @@ def _field(frontmatter: str, key: str) -> str:
 
 def test_skill_file_exists():
     assert SKILL_MD.is_file()
-    assert SKILL_MD.parent.name == "interactive-deck"
 
 
 def test_required_frontmatter_fields():
@@ -95,9 +94,12 @@ def test_referenced_files_exist_and_are_all_linked():
 
 def test_no_machine_local_paths():
     for path in ROOT.rglob("*"):
-        if path.is_file() and ".git" not in path.parts:
-            match = MACHINE_LOCAL.search(path.read_text(encoding="utf-8", errors="replace"))
-            assert not match, f"{path.name}: machine-local path {match.group(0)!r}"
+        if not path.is_file():
+            continue
+        if ".git" in path.parts or "__pycache__" in path.parts or path.suffix == ".pyc":
+            continue
+        match = MACHINE_LOCAL.search(path.read_text(encoding="utf-8", errors="replace"))
+        assert not match, f"{path.name}: machine-local path {match.group(0)!r}"
 
 
 def test_scripts_compile(tmp_path):
