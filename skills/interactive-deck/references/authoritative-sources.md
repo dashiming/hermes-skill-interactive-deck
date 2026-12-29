@@ -41,7 +41,7 @@ pg.screenshot(path="public/refs/web-example.jpg")
 ```
 
 Capture at 1600x1000 with `--hide-scrollbars`, and record the capture date in the caption.
-If the site is geo-blocked, launch the browser with `proxy={"server": os.environ["HTTPS_PROXY"]}`.
+If the site is geo-blocked, launch the browser with `proxy={"server": os.getenv("HTTPS_PROXY")}`.
 
 ## What does not work reliably
 
