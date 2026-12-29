@@ -61,13 +61,14 @@ Versions observed in a working deck (December 2026). Check current releases befo
 ## Install path from scratch
 
 ```bash
-npx create-vite@latest <dir> --template react-ts --no-interactive
-cd <dir> && npm install
-npm install -D tailwindcss @tailwindcss/vite
+npx create-vite@9.4.2 <dir> --template react-ts --no-interactive
+cd <dir>
+npm install react@19.3.1 react-dom@19.3.1
+npm install -D vite@8.4.5 @vitejs/plugin-react@6.4.0 typescript@7.1.2 tailwindcss@4.3.5 @tailwindcss/vite@4.3.5
 # vite.config.ts: plugins: [react(), tailwindcss()], resolve alias '@' -> src, base './'
-npx shadcn@latest init
+npx shadcn@4.24.1 init
 # components.json: "registries": { "@react-bits": "https://reactbits.dev/r/{name}.json" }
-npx shadcn@latest add @react-bits/Aurora-TS-TW @react-bits/SplitText-TS-TW @react-bits/BlurText-TS-TW @react-bits/ShinyText-TS-TW @react-bits/CountUp-TS-TW @react-bits/AnimatedContent-TS-TW
+npx shadcn@4.24.1 add @react-bits/Aurora-TS-TW @react-bits/SplitText-TS-TW @react-bits/BlurText-TS-TW @react-bits/ShinyText-TS-TW @react-bits/CountUp-TS-TW @react-bits/AnimatedContent-TS-TW
 ```
 
 Compliance notes: keep the React Bits MIT + Commons Clause notice, treat GSAP as

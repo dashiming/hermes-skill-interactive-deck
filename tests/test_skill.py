@@ -115,7 +115,7 @@ def test_scripts_are_cross_platform():
     for text in (shoot, sheet):
         assert "tempfile" in text
         assert '"/tmp' not in text and "'/tmp" not in text
-    assert "--chromium" in shoot and "PLAYWRIGHT_CHROMIUM" in shoot
+    assert "--chromium" in shoot and "os.environ" not in shoot
     assert "argparse" in sheet
 
 

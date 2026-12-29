@@ -53,17 +53,18 @@ Start a new Hermes session and the skill shows up as `interactive-deck`
 
 - Node 20+ with npm/npx
 - Python 3 with `playwright` and `pillow` for the verification scripts
-  (`python -m pip install playwright pillow && python -m playwright install chromium`)
+  (`python -m pip install playwright==1.49.1 pillow==11.0.0 && python -m playwright install chromium`)
 - Optional: a static host CLI (Netlify, Cloudflare Pages) if you deploy
 
 ## Quick start
 
 ```
-npx create-vite@latest my-deck --template react-ts --no-interactive
-cd my-deck && npm install
-npm install -D tailwindcss @tailwindcss/vite
-npx shadcn@latest init
-npx shadcn@latest add @react-bits/Aurora-TS-TW @react-bits/SplitText-TS-TW @react-bits/BlurText-TS-TW \
+npx create-vite@9.4.2 my-deck --template react-ts --no-interactive
+cd my-deck
+npm install react@19.3.1 react-dom@19.3.1
+npm install -D vite@8.4.5 @vitejs/plugin-react@6.4.0 typescript@7.1.2 tailwindcss@4.3.5 @tailwindcss/vite@4.3.5
+npx shadcn@4.24.1 init
+npx shadcn@4.24.1 add @react-bits/Aurora-TS-TW @react-bits/SplitText-TS-TW @react-bits/BlurText-TS-TW \
   @react-bits/ShinyText-TS-TW @react-bits/CountUp-TS-TW @react-bits/AnimatedContent-TS-TW
 # add "@react-bits": "https://reactbits.dev/r/{name}.json" to components.json registries
 python scripts/shoot_deck.py --url http://localhost:4173/ --total 18 --key deck-slide
@@ -72,7 +73,7 @@ python scripts/shoot_deck.py --url http://localhost:4173/ --total 18 --key deck-
 ## Tests
 
 ```bash
-python -m pip install pytest
+python -m pip install pytest==8.3.4
 python -m pytest tests -q
 ```
 

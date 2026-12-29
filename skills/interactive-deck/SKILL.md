@@ -32,8 +32,8 @@ Design tokens, font stacks and the per-component motion map live in
 ## Prerequisites
 
 - Node 20+ with npm/npx; `git` and `gh` only if you will publish the result.
-- Python 3 with `playwright` and `pillow` for the verification scripts:
-  `terminal(command="python -m pip install playwright pillow && python -m playwright install chromium")`.
+- Python 3 with `playwright` and `pillow` for the verification scripts (pin versions, or newer):
+  `terminal(command="python -m pip install playwright==1.49.1 pillow==11.0.0 && python -m playwright install chromium")`.
 - Optional: a static host CLI (Netlify, Cloudflare Pages) and a proxy export if GitHub/npm are blocked on this network.
 - Wikimedia/Unsplash/Pexels are often unreachable or bot-blocked; plan on official brand sites and vendor CDNs for imagery (see `references/authoritative-sources.md`).
 
@@ -44,11 +44,12 @@ Do the work in a fresh project directory; implement with your normal editing too
 (see the `claude-code` skill). Keep this skill loaded while iterating.
 
 ```bash
-npx create-vite@latest <deck-dir> --template react-ts --no-interactive
-cd <deck-dir> && npm install
-npm install -D tailwindcss @tailwindcss/vite
-npx shadcn@latest init
-npx shadcn@latest add @react-bits/Aurora-TS-TW @react-bits/SplitText-TS-TW @react-bits/BlurText-TS-TW @react-bits/ShinyText-TS-TW @react-bits/CountUp-TS-TW @react-bits/AnimatedContent-TS-TW
+npx create-vite@9.4.2 <deck-dir> --template react-ts --no-interactive
+cd <deck-dir>
+npm install react@19.3.1 react-dom@19.3.1
+npm install -D vite@8.4.5 @vitejs/plugin-react@6.4.0 typescript@7.1.2 tailwindcss@4.3.5 @tailwindcss/vite@4.3.5
+npx shadcn@4.24.1 init
+npx shadcn@4.24.1 add @react-bits/Aurora-TS-TW @react-bits/SplitText-TS-TW @react-bits/BlurText-TS-TW @react-bits/ShinyText-TS-TW @react-bits/CountUp-TS-TW @react-bits/AnimatedContent-TS-TW
 ```
 
 Run the dev server or production preview with `terminal(command="npm run dev")` /
@@ -59,9 +60,9 @@ Run the dev server or production preview with `terminal(command="npm run dev")` 
 
 | Task | Command (via `terminal`) |
 | --- | --- |
-| Scaffold | `npx create-vite@latest <dir> --template react-ts --no-interactive` |
-| Tailwind v4 plugin | `npm install -D tailwindcss @tailwindcss/vite` then add `tailwindcss()` to `vite.config.ts` |
-| Add React Bits | `npx shadcn@latest add @react-bits/<Name>-TS-TW` |
+| Scaffold | `npx create-vite@9.4.2 <dir> --template react-ts --no-interactive` |
+| Tailwind v4 plugin | `npm install -D tailwindcss@4.3.5 @tailwindcss/vite@4.3.5` then add `tailwindcss()` to `vite.config.ts` |
+| Add React Bits | `npx shadcn@4.24.1 add @react-bits/<Name>-TS-TW` |
 | Registry entry | `components.json`: `"registries": { "@react-bits": "https://reactbits.dev/r/{name}.json" }` |
 | Build | `npm run build` |
 | Screenshot all slides | `python scripts/shoot_deck.py --url http://localhost:4173/ --total 18 --key deck-slide` |

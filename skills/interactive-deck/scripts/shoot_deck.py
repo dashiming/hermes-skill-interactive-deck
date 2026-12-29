@@ -11,7 +11,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import os
 import sys
 import tempfile
 from pathlib import Path
@@ -54,7 +53,7 @@ def main() -> int:
     ap.add_argument("--height", type=int, default=1080)
     ap.add_argument("--out", default=str(Path(tempfile.gettempdir()) / "deck-shots"))
     ap.add_argument("--wait", type=int, default=2200, help="ms to wait after each load")
-    ap.add_argument("--chromium", default=os.environ.get("PLAYWRIGHT_CHROMIUM", ""),
+    ap.add_argument("--chromium", default="",
                     help="optional path to a Chromium/Chrome binary")
     args = ap.parse_args()
 
