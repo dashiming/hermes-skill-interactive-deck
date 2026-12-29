@@ -1,0 +1,68 @@
+# interactive-deck — a Hermes Agent skill for animated web slide decks
+
+A skill for [Hermes Agent](https://github.com/NousResearch/hermes-agent) that turns a topic into a
+keyboard-driven, 16:9 **React + React Bits** presentation site: content fact-checked against
+primary sources, official imagery and real screenshots, tokens and motion rules included,
+verified slide by slide in headless Chromium, hardened against mobile flicker, and deployable to
+any static host.
+
+Built from a shipped 18-slide deck (PANTONE 14-4812 "Aqua Splash" 2027 + CJK typography) that went
+through fact-checking, sourcing, overflow QA, mobile debugging and Netlify deployment.
+
+## What's inside
+
+| Path | Contents |
+| --- | --- |
+| `SKILL.md` | 8-step procedure with completion criteria, prerequisites, quick reference, pitfalls, verification checklist |
+| `references/design-system.md` | Tokens, contrast rules, type scale and font stack, stage/interaction spec, per-component React Bits motion map |
+| `references/open-source-stack.md` | Packages, versions, licences and repositories (React 19, Vite 8, Tailwind 4, shadcn CLI, React Bits, GSAP, motion, CJK webfonts, Playwright, Netlify CLI) |
+| `references/authoritative-sources.md` | Where to get citable imagery, screenshot recipe, on-slide citation pattern |
+| `references/mobile-and-deploy.md` | Phone-flicker root causes and fix checklist, static deployment notes |
+| `scripts/shoot_deck.py` | Screenshots every slide at 1920×1080, flags any element leaving the stage, logs console errors |
+| `scripts/contact_sheet.py` | Tiles screenshots into one contact sheet for a single vision pass |
+| `tests/test_skill.py` | Standalone structural tests (stdlib + pytest, no network, no browser) |
+
+## Install
+
+Copy the skill into your Hermes skills directory:
+
+```bash
+git clone https://github.com/dashiming/hermes-skill-interactive-deck.git /tmp/interactive-deck
+mkdir -p ~/.hermes/skills/creative
+cp -R /tmp/interactive-deck ~/.hermes/skills/creative/interactive-deck
+```
+
+Start a new Hermes session and the skill shows up as `interactive-deck`
+(`skill_view(name='interactive-deck')`).
+
+## Requirements when using the skill
+
+- Node 20+ with npm/npx
+- Python 3 with `playwright` and `pillow` for the verification scripts
+  (`python -m pip install playwright pillow && python -m playwright install chromium`)
+- Optional: a static host CLI (Netlify, Cloudflare Pages) if you deploy
+
+## Quick start
+
+```
+npx create-vite@latest my-deck --template react-ts --no-interactive
+cd my-deck && npm install
+npm install -D tailwindcss @tailwindcss/vite
+npx shadcn@latest init
+npx shadcn@latest add @react-bits/Aurora-TS-TW @react-bits/SplitText-TS-TW @react-bits/BlurText-TS-TW \
+  @react-bits/ShinyText-TS-TW @react-bits/CountUp-TS-TW @react-bits/AnimatedContent-TS-TW
+# add "@react-bits": "https://reactbits.dev/r/{name}.json" to components.json registries
+python scripts/shoot_deck.py --url http://localhost:4173/ --total 18 --key deck-slide
+```
+
+## Tests
+
+```bash
+python -m pip install pytest
+python -m pytest tests -q
+```
+
+## Licence
+
+MIT — see `LICENSE`. React Bits itself is MIT + Commons Clause; keep its notice in projects that
+copy its components.
