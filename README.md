@@ -13,23 +13,37 @@ through fact-checking, sourcing, overflow QA, mobile debugging and Netlify deplo
 
 | Path | Contents |
 | --- | --- |
-| `SKILL.md` | 8-step procedure with completion criteria, prerequisites, quick reference, pitfalls, verification checklist |
-| `references/design-system.md` | Tokens, contrast rules, type scale and font stack, stage/interaction spec, per-component React Bits motion map |
-| `references/open-source-stack.md` | Packages, versions, licences and repositories (React 19, Vite 8, Tailwind 4, shadcn CLI, React Bits, GSAP, motion, CJK webfonts, Playwright, Netlify CLI) |
-| `references/authoritative-sources.md` | Where to get citable imagery, screenshot recipe, on-slide citation pattern |
-| `references/mobile-and-deploy.md` | Phone-flicker root causes and fix checklist, static deployment notes |
-| `scripts/shoot_deck.py` | Screenshots every slide at 1920×1080, flags any element leaving the stage, logs console errors |
-| `scripts/contact_sheet.py` | Tiles screenshots into one contact sheet for a single vision pass |
+| `skills/interactive-deck/SKILL.md` | 8-step procedure with completion criteria, prerequisites, quick reference, pitfalls, verification checklist |
+| `skills/interactive-deck/references/design-system.md` | Tokens, contrast rules, type scale and font stack, stage/interaction spec, per-component React Bits motion map |
+| `skills/interactive-deck/references/open-source-stack.md` | Packages, versions, licences and repositories (React 19, Vite 8, Tailwind 4, shadcn CLI, React Bits, GSAP, motion, CJK webfonts, Playwright, Netlify CLI) |
+| `skills/interactive-deck/references/authoritative-sources.md` | Where to get citable imagery, screenshot recipe, on-slide citation pattern |
+| `skills/interactive-deck/references/mobile-and-deploy.md` | Phone-flicker root causes and fix checklist, static deployment notes |
+| `skills/interactive-deck/scripts/shoot_deck.py` | Screenshots every slide at 1920×1080, flags any element leaving the stage, logs console errors |
+| `skills/interactive-deck/scripts/contact_sheet.py` | Tiles screenshots into one contact sheet for a single vision pass |
 | `tests/test_skill.py` | Standalone structural tests (stdlib + pytest, no network, no browser) |
 
 ## Install
 
-Copy the skill into your Hermes skills directory:
+### As a Hermes tap (recommended)
+
+```bash
+hermes skills tap add dashiming/hermes-skill-interactive-deck
+hermes skills search interactive deck
+hermes skills install dashiming/hermes-skill-interactive-deck/interactive-deck
+```
+
+### One-off install without adding the tap
+
+```bash
+hermes skills install dashiming/hermes-skill-interactive-deck/skills/interactive-deck
+```
+
+### Manual copy
 
 ```bash
 git clone https://github.com/dashiming/hermes-skill-interactive-deck.git /tmp/interactive-deck
 mkdir -p ~/.hermes/skills/creative
-cp -R /tmp/interactive-deck ~/.hermes/skills/creative/interactive-deck
+cp -R /tmp/interactive-deck/skills/interactive-deck ~/.hermes/skills/creative/interactive-deck
 ```
 
 Start a new Hermes session and the skill shows up as `interactive-deck`
